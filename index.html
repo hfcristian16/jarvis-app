@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; style-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#02070d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="robots" content="noindex">
+<title>Jarvis</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<header>
+  <img src="icon-192.png" alt="">
+  <div><h1>Jarvis</h1><p id="status" role="status">Starting</p></div>
+  <button id="menu" aria-label="Account">⚙</button>
+</header>
+<main id="list" aria-live="polite"></main>
+<form id="compose">
+  <textarea id="text" rows="1" maxlength="4000" placeholder="Tell Jarvis what to do" aria-label="Task"></textarea>
+  <button id="send" aria-label="Send">➤</button>
+</form>
+<dialog id="setup">
+  <h2 id="setup-title">Log in to Jarvis</h2>
+  <div id="login">
+  <p>You log in once on this phone, with a key from your GitHub account.</p>
+  <ol>
+    <li>Open <a id="make" target="_blank" rel="noopener">GitHub's key page</a>.</li>
+    <li>Under <b>Repository access</b>, pick <b>Only select repositories</b>, then <b id="repo"></b>.</li>
+    <li>Under <b>Permissions</b>, check that <b>Issues</b> is set to <b>Read and write</b>.</li>
+    <li>Generate the key and paste it here.</li>
+  </ol>
+  <label for="key">Key</label>
+  <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+  <p class="muted">Keep the key private: whoever has it can send tasks to your PC.</p>
+  </div>
+  <p id="setup-error" role="alert"></p>
+  <div class="row"><button id="forget" type="button">Log out</button><button id="close" type="button">Close</button><button id="connect" type="button" class="main">Log in</button></div>
+</dialog>
+<dialog id="viewer" aria-label="Screenshot"><img id="big" alt="Screenshot of your PC"></dialog>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
